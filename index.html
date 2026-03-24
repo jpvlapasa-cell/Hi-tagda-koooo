@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Venus' Birthday Adventure 🎉</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #ffe6f0;
+      padding: 50px;
+    }
+    h1 { color: #ff4d88; }
+    .option {
+      display: block;
+      margin: 15px auto;
+      padding: 15px;
+      width: 320px;
+      background: white;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .option:hover {
+      background: #ffb3d1;
+    }
+  </style>
+</head>
+<body>
+
+<div id="content"></div>
+
+<script>
+const name = "Venus";
+
+// Start trap flow
+function start() {
+  document.getElementById("content").innerHTML = `
+    <h1>💌 Hey ${name}...</h1>
+    <p>Ganahan ta ko makig birthday date nimo? 🥺</p>
+
+    <div class="option" onclick="trapLoop(1)">
+      😅 Umm... dili ko makigdate nimo
+    </div>
+
+    <div class="option" onclick="startRealChoices()">
+      💖 Sige, mag-date ta
+    </div>
+  `;
+}
+
+// Trap flow with 6 steps
+function trapLoop(step) {
+  let content = document.getElementById("content");
+
+  if(step === 1) {
+    content.innerHTML = `
+      <h1>😢 ${name}...</h1>
+      <p>Ay hala... unsa na man na? 😅</p>
+
+      <div class="option" onclick="trapLoop(2)">😬 Still no...</div>
+      <div class="option" onclick="startRealChoices()">🥹 Sige, mag-date ta</div>
+    `;
+  } else if(step === 2) {
+    content.innerHTML = `
+      <h1>😟 ${name}...</h1>
+      <p>Pwerti ka stubborn oi 😢</p>
+
+      <div class="option" onclick="trapLoop(3)">😶 Still dili...</div>
+      <div class="option" onclick="startRealChoices()">🥹 Sige, mag-date ta</div>
+    `;
+  } else if(step === 3) {
+    content.innerHTML = `
+      <h1>😢 ${name}...</h1>
+      <p>Di nako nimo love? Kay di naman ka makig date? 🥺</p>
+
+      <div class="option" onclick="trapLoop(4)">😶 Still dili...</div>
+      <div class="option" onclick="startRealChoices()">🥹 Sige, mag-date ta</div>
+    `;
+  } else if(step === 4) {
+    content.innerHTML = `
+      <h1>😤 ${name}...</h1>
+      <p>Pwerti na ka bibo oi 😅</p>
+
+      <div class="option" onclick="trapLoop(5)">😑 Still no...</div>
+      <div class="option" onclick="startRealChoices()">❤️ Sige na, mag-date ta</div>
+    `;
+  } else if(step === 5) {
+    content.innerHTML = `
+      <h1>😩 ${name}...</h1>
+      <p>Dili na jud ko mo give up 😏</p>
+
+      <div class="option" onclick="trapLoop(6)">😶 Nope...</div>
+      <div class="option" onclick="startRealChoices()">💖 Sige na, mag-date ta</div>
+    `;
+  } else if(step === 6) {
+    content.innerHTML = `
+      <h1>💔 ${name}...</h1>
+      <p>Last chance... sige na ba!!! Ay sig galaw!!! 😭</p>
+
+      <div class="option" onclick="startRealChoices()">💕 Sige, mag-date ta</div>
+    `;
+  }
+}
+
+// Birthday adventure options
+function startRealChoices() {
+  document.getElementById("content").innerHTML = `
+    <h1>🎉 ${name}'s Birthday Adventure 🎉</h1>
+    <p>Pili unsa imong ganahan nga perfect vibe 💖</p>
+
+    <div class="option" onclick="chooseOption(1)">
+      🌈 Magical & Dreamy Adventure
+    </div>
+    <div class="option" onclick="chooseOption(2)">
+      🍲 Cozy & Delicious Journey
+    </div>
+    <div class="option" onclick="chooseOption(3)">
+      🏎️ Fast & Exciting Challenge
+    </div>
+  `;
+}
+
+// Reveal real activities
+function chooseOption(option) {
+  if(option === 1) {
+    document.getElementById("content").innerHTML = `
+      <h2>✨ Magical & Dreamy Adventure</h2>
+      <p>Reveal time! 🎉</p>
+      <div class="option" onclick="finalReveal('🍽️ SM Seaside + Fantasy World 🎮 + 🍦 Ice cream date')">
+        Click to see your real adventure!
+      </div>
+    `;
+  }
+
+  if(option === 2) {
+    document.getElementById("content").innerHTML = `
+      <h2>🍲 Cozy & Delicious Journey</h2>
+      <p>Pili sa imong gusto nga resto! 🍴</p>
+
+      <div class="option" onclick="finalReveal('🔥 Long Men Hotpot at Rahman St. Zapatera + Coffee/Milktea ☕ + 🌇 Sunset walk')">
+        Long Men Hotpot
+      </div>
+      <div class="option" onclick="finalReveal('🥢 Pukot at Lahug + Coffee/Milktea ☕ + 🌇 Sunset walk')">
+        Pukot
+      </div>
+      <div class="option" onclick="finalReveal('🥩 Seared Steaks and Chops at IT Park + Coffee/Milktea ☕ + 🌇 Sunset walk')">
+        Seared Steaks and Chops
+      </div>
+    `;
+  }
+
+  if(option === 3) {
+    document.getElementById("content").innerHTML = `
+      <h2>🏎️ Fast & Exciting Challenge</h2>
+      <p>Reveal time! 🎉</p>
+      <div class="option" onclick="finalReveal('🏎️ Go Kart at Panagdait Kasambagan + 🍽️ Late Lunch + 🎮 Arcade games')">
+        Click to see your real adventure!
+      </div>
+    `;
+  }
+}
+
+// Final reveal page
+function finalReveal(plan) {
+  document.getElementById("content").innerHTML = `
+    <h1>🎯 Twist, ${name}...</h1>
+    <p>Imo gipili:</p>
+    <h2>${plan}</h2>
+    <p>Pero, surprise... 👀</p>
+    <h2>Gi-plano na ni daan ❤️</h2>
+    <p>Ang imo ra buhaton kay mo-appear ug lingaw sa imong adlaw ✨</p>
+  `;
+}
+
+// start the experience
+start();
+</script>
+
+</body>
+</html>
